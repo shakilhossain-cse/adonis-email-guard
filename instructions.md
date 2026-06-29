@@ -2,13 +2,13 @@
 
 Setup steps after install:
 
-1. **Run the configure command** (already done if you used `node ace configure adonis-email-guard`). This copies `config/email-guard.ts` into your app.
+1. **Run the configure command** (already done if you used `node ace configure @ezycourse/adonis-email-guard`). This copies `config/email-guard.ts` into your app.
 
 2. **Verify the provider was registered** in `.adonisrc.json`:
 
    ```json
    {
-     "providers": ["./providers/AppProvider", "adonis-email-guard"]
+     "providers": ["./providers/AppProvider", "@ezycourse/adonis-email-guard"]
    }
    ```
 
@@ -17,7 +17,7 @@ Setup steps after install:
    ```json
    {
      "compilerOptions": {
-       "types": ["@adonisjs/core", "@adonisjs/lucid", "adonis-email-guard"]
+       "types": ["@adonisjs/core", "@adonisjs/lucid", "@ezycourse/adonis-email-guard"]
      }
    }
    ```

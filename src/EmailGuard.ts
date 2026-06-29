@@ -4,7 +4,6 @@ import type {
   EmailGuardConfig,
   EmailGuardContract,
   EmailValidationResult,
-  SuppressionListFilters,
   SuppressionReason,
   SuppressionRow,
   SuppressionSource,
@@ -63,16 +62,6 @@ export class EmailGuard implements EmailGuardContract {
 
   public unsuppress(email: string): Promise<boolean> {
     return this.suppression.unsuppress(email);
-  }
-
-  public list(filters?: SuppressionListFilters): Promise<SuppressionRow[]> {
-    return this.suppression.list(filters);
-  }
-
-  public count(
-    filters?: Omit<SuppressionListFilters, 'limit' | 'offset'>
-  ): Promise<number> {
-    return this.suppression.count(filters);
   }
 
   public ensureTable(): Promise<void> {
