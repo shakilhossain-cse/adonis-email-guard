@@ -1,29 +1,42 @@
 # adonis-email-guard
 
-AdonisJS v5 package for email validation and a DB-backed suppression list.
+AdonisJS v7 package for email validation and a DB-backed suppression list.
 
 - Syntax / MX / disposable / spam-trap / optional SMTP RCPT-TO checks
 - Suppression CRUD with configurable table name
 - Suppression table auto-created on boot (opt-out via config)
-- Single IoC binding: `@ioc:Adonis/Addons/EmailGuard`
+- Container binding: `emailGuard`
+
+## Requirements
+
+- AdonisJS `^7.0.0`
+- `@adonisjs/lucid` `^22.0.0`
+- Node.js `>=20.6.0`
 
 ## Install
 
 ```bash
-npm i adonis-email-guard
-node ace configure adonis-email-guard
+node ace add @ezycourse/adonis-email-guard
 ```
 
-The configure step copies `config/email-guard.ts` into your app and registers the provider.
+This installs the package, copies `config/email_guard.ts` into your app, and
+registers the provider in `adonisrc.ts`.
+
+To do it manually:
+
+```bash
+npm i @ezycourse/adonis-email-guard
+node ace configure @ezycourse/adonis-email-guard
+```
 
 ## Configuration
 
-`config/email-guard.ts`:
+`config/email_guard.ts`:
 
 ```ts
-import {EmailGuardConfig} from '@ioc:Adonis/Addons/EmailGuard';
+import { defineConfig } from '@ezycourse/adonis-email-guard'
 
-const emailGuardConfig: EmailGuardConfig = {
+export default defineConfig({
   tableName: 'email_suppressions',
   autoCreateTable: true,
   // connection: 'primary',
@@ -33,31 +46,35 @@ const emailGuardConfig: EmailGuardConfig = {
   },
   extraDisposableDomains: [],
   extraSpamTrapDomains: [],
-};
-
-export default emailGuardConfig;
+})
 ```
 
 ## Usage
 
 ```ts
-import EmailGuard from '@ioc:Adonis/Addons/EmailGuard';
+import emailGuard from '@ezycourse/adonis-email-guard/services/main'
 
 // validate only
-const v = await EmailGuard.validate('user@gmial.com');
+const v = await emailGuard.validate('user@gmial.com')
 // v.valid → false, v.suggestion → 'user@gmail.com'
 
 // validate + suppression lookup in one call
-const c = await EmailGuard.check('user@example.com', {recordFailures: true});
-if (!c.valid || c.suppressed) return; // do not send
+const c = await emailGuard.check('user@example.com', { recordFailures: true })
+if (!c.valid || c.suppressed) return // do not send
 
 // suppression CRUD
-await EmailGuard.suppress('bounce@x.com', 'bounce', 'webhook', {provider: 'postmark'});
-await EmailGuard.isSuppressed('bounce@x.com'); // true
-await EmailGuard.find('bounce@x.com');
-await EmailGuard.list({reason: 'bounce', limit: 50});
-await EmailGuard.count({source: 'webhook'});
-await EmailGuard.unsuppress('bounce@x.com');
+await emailGuard.suppress('bounce@x.com', 'bounce', 'webhook', { provider: 'postmark' })
+await emailGuard.isSuppressed('bounce@x.com') // true
+await emailGuard.find('bounce@x.com')
+await emailGuard.unsuppress('bounce@x.com')
+```
+
+You can also resolve it from the container:
+
+```ts
+import app from '@adonisjs/core/services/app'
+
+const guard = await app.container.make('emailGuard')
 ```
 
 ## API
@@ -74,7 +91,8 @@ Returns `{ valid, email, reason?, checks, suggestion?, mxHost? }`.
 
 ### `check(email, options?)`
 
-`validate` + suppression lookup. With `recordFailures: true`, failures are inserted into the suppression list with `source: 'validator'`.
+`validate` + suppression lookup. With `recordFailures: true`, failures are
+inserted into the suppression list with `source: 'validator'`.
 
 ### Suppression
 
@@ -84,8 +102,6 @@ Returns `{ valid, email, reason?, checks, suggestion?, mxHost? }`.
 | `unsuppress(email)`                             | Delete. Returns `true` if a row was removed.         |
 | `isSuppressed(email)`                           | Boolean lookup.                                      |
 | `find(email)`                                   | Row or `null`.                                       |
-| `list(filters?)`                                | Filter by `reason`/`source`/`search`, with paging.   |
-| `count(filters?)`                               | Same filters, returns a count.                       |
 | `ensureTable()`                                 | Idempotent `CREATE TABLE IF NOT EXISTS`.             |
 
 ## Suppression table schema
