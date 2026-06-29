@@ -10,8 +10,8 @@ AdonisJS v5 package for email validation and a DB-backed suppression list.
 ## Install
 
 ```bash
-npm i adonis-email-guard
-node ace configure adonis-email-guard
+npm i @ezycourse/adonis-email-guard
+node ace configure @ezycourse/adonis-email-guard
 ```
 
 The configure step copies `config/email-guard.ts` into your app and registers the provider.
@@ -55,8 +55,6 @@ if (!c.valid || c.suppressed) return; // do not send
 await EmailGuard.suppress('bounce@x.com', 'bounce', 'webhook', {provider: 'postmark'});
 await EmailGuard.isSuppressed('bounce@x.com'); // true
 await EmailGuard.find('bounce@x.com');
-await EmailGuard.list({reason: 'bounce', limit: 50});
-await EmailGuard.count({source: 'webhook'});
 await EmailGuard.unsuppress('bounce@x.com');
 ```
 
@@ -84,8 +82,6 @@ Returns `{ valid, email, reason?, checks, suggestion?, mxHost? }`.
 | `unsuppress(email)`                             | Delete. Returns `true` if a row was removed.         |
 | `isSuppressed(email)`                           | Boolean lookup.                                      |
 | `find(email)`                                   | Row or `null`.                                       |
-| `list(filters?)`                                | Filter by `reason`/`source`/`search`, with paging.   |
-| `count(filters?)`                               | Same filters, returns a count.                       |
 | `ensureTable()`                                 | Idempotent `CREATE TABLE IF NOT EXISTS`.             |
 
 ## Suppression table schema

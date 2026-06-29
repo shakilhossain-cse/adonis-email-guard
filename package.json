@@ -1,5 +1,5 @@
 {
-  "name": "adonis-email-guard",
+  "name": "@ezycourse/adonis-email-guard",
   "version": "0.1.0",
   "description": "AdonisJS v5 package: email validation (syntax, MX, SMTP, disposable, spam-trap) + DB-backed suppression list with configurable table and auto-create.",
   "main": "build/providers/EmailGuardProvider.js",
@@ -62,9 +62,9 @@
   },
   "adonisjs": {
     "instructionsMd": "./build/instructions.md",
-    "types": "adonis-email-guard",
+    "types": "@ezycourse/adonis-email-guard",
     "providers": [
-      "adonis-email-guard"
+      "@ezycourse/adonis-email-guard"
     ],
     "templates": {
       "config": [
@@ -76,7 +76,7 @@
     }
   },
   "publishConfig": {
-    "access": "public",
+    "access": "restricted",
     "tag": "latest"
   }
 }

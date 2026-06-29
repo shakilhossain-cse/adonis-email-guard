@@ -1,6 +1,5 @@
 import type {DatabaseContract, QueryClientContract} from '@ioc:Adonis/Lucid/Database';
 import type {
-  SuppressionListFilters,
   SuppressionReason,
   SuppressionRow,
   SuppressionSource,
@@ -102,29 +101,6 @@ export class SuppressionService {
       .where('email', this.normalize(email))
       .delete();
     return Number(count) > 0;
-  }
-
-  public async list(filters: SuppressionListFilters = {}): Promise<SuppressionRow[]> {
-    const q = this.client().from(this.tableName).select('*');
-    if (filters.reason) q.where('reason', filters.reason);
-    if (filters.source) q.where('source', filters.source);
-    if (filters.search) q.where('email', 'like', `%${filters.search.toLowerCase()}%`);
-    if (filters.limit) q.limit(filters.limit);
-    if (filters.offset) q.offset(filters.offset);
-    q.orderBy('id', 'desc');
-    const rows = await q;
-    return rows.map((r: any) => this.hydrate(r));
-  }
-
-  public async count(
-    filters: Omit<SuppressionListFilters, 'limit' | 'offset'> = {}
-  ): Promise<number> {
-    const q = this.client().from(this.tableName);
-    if (filters.reason) q.where('reason', filters.reason);
-    if (filters.source) q.where('source', filters.source);
-    if (filters.search) q.where('email', 'like', `%${filters.search.toLowerCase()}%`);
-    const row = (await q.count('* as total').first()) as {total: number | string} | undefined;
-    return row ? Number(row.total) : 0;
   }
 
   private hydrate(row: any): SuppressionRow {

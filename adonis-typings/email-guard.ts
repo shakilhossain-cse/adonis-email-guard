@@ -47,14 +47,6 @@ declare module '@ioc:Adonis/Addons/EmailGuard' {
     updated_at: Date;
   };
 
-  export type SuppressionListFilters = {
-    reason?: SuppressionReason;
-    source?: SuppressionSource;
-    search?: string;
-    limit?: number;
-    offset?: number;
-  };
-
   export type EmailGuardConfig = {
     tableName?: string;
     /** Run `CREATE TABLE IF NOT EXISTS` for the suppression table on app boot. Default true. */
@@ -82,8 +74,6 @@ declare module '@ioc:Adonis/Addons/EmailGuard' {
     ): Promise<SuppressionRow>;
     unsuppress(email: string): Promise<boolean>;
     find(email: string): Promise<SuppressionRow | null>;
-    list(filters?: SuppressionListFilters): Promise<SuppressionRow[]>;
-    count(filters?: Omit<SuppressionListFilters, 'limit' | 'offset'>): Promise<number>;
     /** Validates and, on failure, optionally records a suppression. Combines validate + isSuppressed. */
     check(
       email: string,
