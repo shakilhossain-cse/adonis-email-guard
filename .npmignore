@@ -1,0 +1,14 @@
+node_modules
+src
+providers
+adonis-typings
+config
+templates
+instructions
+instructions.ts
+test
+tsconfig.json
+.eslintrc*
+.prettierrc*
+.editorconfig
+.github

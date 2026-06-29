@@ -1,0 +1,53 @@
+import {EmailGuardConfig} from '@ioc:Adonis/Addons/EmailGuard';
+
+const emailGuardConfig: EmailGuardConfig = {
+  /*
+  |--------------------------------------------------------------------------
+  | Suppression table
+  |--------------------------------------------------------------------------
+  |
+  | Table that stores suppressed email addresses. The table is created
+  | automatically on app boot when `autoCreateTable` is true (default).
+  |
+  */
+  tableName: 'email_suppressions',
+  autoCreateTable: true,
+
+  /*
+  |--------------------------------------------------------------------------
+  | Lucid connection
+  |--------------------------------------------------------------------------
+  |
+  | Leave undefined to use the default connection from `config/database.ts`.
+  |
+  */
+  // connection: 'primary',
+
+  /*
+  |--------------------------------------------------------------------------
+  | Validator defaults
+  |--------------------------------------------------------------------------
+  |
+  | SMTP RCPT-TO probing is OFF by default because most cloud providers
+  | block outbound port 25.
+  |
+  */
+  validator: {
+    checkSmtp: false,
+    smtpTimeoutMs: 5000,
+    // fromAddress: 'verify@your-domain.com',
+  },
+
+  /*
+  |--------------------------------------------------------------------------
+  | Extra block lists
+  |--------------------------------------------------------------------------
+  |
+  | Merged with the package's built-in disposable / spam-trap lists.
+  |
+  */
+  extraDisposableDomains: [],
+  extraSpamTrapDomains: [],
+};
+
+export default emailGuardConfig;
