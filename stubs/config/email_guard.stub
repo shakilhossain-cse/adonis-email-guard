@@ -1,6 +1,9 @@
-import {EmailGuardConfig} from '@ioc:Adonis/Addons/EmailGuard';
+{{{
+  exports({ to: app.configPath('email_guard.ts') })
+}}}
+import { defineConfig } from '@ezycourse/adonis-email-guard'
 
-const emailGuardConfig: EmailGuardConfig = {
+const emailGuardConfig = defineConfig({
   /*
   |--------------------------------------------------------------------------
   | Suppression table
@@ -48,6 +51,6 @@ const emailGuardConfig: EmailGuardConfig = {
   */
   extraDisposableDomains: [],
   extraSpamTrapDomains: [],
-};
+})
 
-export default emailGuardConfig;
+export default emailGuardConfig
